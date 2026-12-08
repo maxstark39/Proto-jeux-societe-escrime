@@ -991,6 +991,8 @@
       if (scorer.score >= 5) {
         showGameOver(scorer);
         return;
+      } else {
+        showTouch(scorer);
       }
 
       const touchedIdx = (scorer === players[0]) ? 1 : 0;
@@ -1168,6 +1170,16 @@
         <h2 style="color:var(--gold); font-size:1.8rem;">🏆 VICTOIRE !</h2>
         <p style="margin:15px 0; font-size:1.15rem;"><b>${winner.name}</b> remporte l'assaut avec <b>5 Touches</b> !</p>
         <button class="btn btn-action" onclick="location.reload()" style="font-size:1rem; padding:10px 20px;">Nouvel Assaut</button>
+      `;
+      m.style.display = "flex";
+    }
+
+    function showTouch(scorer) {
+      const m = document.getElementById("modal");
+      document.getElementById("modal-body").innerHTML = `
+        <h2 style="color:var(--gold); font-size:1.8rem;">🏆 VICTOIRE !</h2>
+        <p style="margin:15px 0; font-size:1.15rem;"><b>${scorer.name}</b> a marqué une touche !</p>
+        <button class="btn btn-action" onclick="closeModal();" style="font-size:1rem; padding:10px 20px;">Continuer</button>
       `;
       m.style.display = "flex";
     }
