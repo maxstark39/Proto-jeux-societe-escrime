@@ -798,12 +798,17 @@
           renderUI();
         }
       } else {
-        showModal(`
+        let selected = [];
+        const m = document.getElementById("modal");
+        const b = document.getElementById("modal-body");
+
+        function updateModalView() {
+        b.innerHTML = `
           <h3 style="color:var(--accent);">L'adversaire a esquivé !</h3>
           <p style="margin:10px 0;">Vous avez une carte <b>Redoublement de Fente</b> en main ! Voulez-vous avancer d'une case pour maintenir l'attaque ?</p>
           <button class="btn btn-action" onclick="executeHumanRedoublement(${redoublementIdx})">Jouer Redoublement de Fente (Coût: 1⚡)</button>
           <button class="btn btn-pass" onclick="closeModal(); declineRedoublement();">Renoncer</button>
-        `);
+        `;
 
         window.executeHumanRedoublement = (cIdx) => {
           closeModal();
