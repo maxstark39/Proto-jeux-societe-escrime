@@ -245,16 +245,16 @@
       deck.push({ id: "fente", name: "Attaque en Fente", type: CARD_TYPES.ATTACK, act: 1, buy: 2, maxRange: 2, desc: "Portée MAX 2 cases (touche à distance 1 et 2)." });
       deck.push({ id: "fleche", name: "Attaque en Flèche", type: CARD_TYPES.ATTACK, act: 2, buy: 3, maxRange: 3, desc: "Portée MAX 3 ! Si esquivée: avance de 3. Si parée: corps-à-corps !" });
       deck.push({ id: "fleche", name: "Attaque en Flèche", type: CARD_TYPES.ATTACK, act: 2, buy: 3, maxRange: 3, desc: "Portée MAX 3 ! Si esquivée: avance de 3. Si parée: corps-à-corps !" });
-      deck.push({ id: "coupe", name: "Le Coupé", type: CARD_TYPES.ATTACK, act: 1, buy: 2, maxRange: 1, desc: "Portée max 1. Contourne la pointe : ignore les Parades (esquive possible)." });
-      deck.push({ id: "coupe", name: "Le Coupé", type: CARD_TYPES.ATTACK, act: 1, buy: 2, maxRange: 1, desc: "Portée max 1. Contourne la pointe : ignore les Parades (esquive possible)." });
+      deck.push({ id: "coupe", name: "Le Coupé", type: CARD_TYPES.ATTACK, act: 0, buy: 1, maxRange: 1, desc: "Portée max 1. Contourne la pointe : ignore les Parades (esquive possible)." });
+      deck.push({ id: "coupe", name: "Le Coupé", type: CARD_TYPES.ATTACK, act: 0, buy: 1, maxRange: 1, desc: "Portée max 1. Contourne la pointe : ignore les Parades (esquive possible)." });
       deck.push({ id: "coup_arret", name: "Coup d'Arrêt", type: CARD_TYPES.ATTACK, act: 0, buy: 5, desc: "Réaction : si vous avez plus de cartes en main que l'attaquant : TOUCHE immédiate !" });
       deck.push({ id: "coup_arret", name: "Coup d'Arrêt", type: CARD_TYPES.ATTACK, act: 0, buy: 5, desc: "Réaction : si vous avez plus de cartes en main que l'attaquant : TOUCHE immédiate !" });
 
       // Parades (6)
-      deck.push({ id: "parade_opp", name: "Parade d'Opposition", type: CARD_TYPES.PARRY, act: 1, buy: 2, desc: "Parade de l'attaque adverse." });
-      deck.push({ id: "parade_opp", name: "Parade d'Opposition", type: CARD_TYPES.PARRY, act: 1, buy: 2, desc: "Parade de l'attaque adverse." });
-      deck.push({ id: "parade_aut", name: "Parade d'Autorité", type: CARD_TYPES.PARRY, act: 2, buy: 3, desc: "Parade de l'attaque et met immédiatement fin au tour adverse." });
-      deck.push({ id: "parade_aut", name: "Parade d'Autorité", type: CARD_TYPES.PARRY, act: 2, buy: 3, desc: "Parade de l'attaque et met immédiatement fin au tour adverse." });
+      deck.push({ id: "parade_opp", name: "Parade d'Opposition", type: CARD_TYPES.PARRY, act: 0, buy: 1, desc: "Parade de l'attaque adverse." });
+      deck.push({ id: "parade_opp", name: "Parade d'Opposition", type: CARD_TYPES.PARRY, act: 0, buy: 1, desc: "Parade de l'attaque adverse." });
+      deck.push({ id: "parade_aut", name: "Parade d'Autorité", type: CARD_TYPES.PARRY, act: 1, buy: 2, desc: "Parade de l'attaque et met immédiatement fin au tour adverse." });
+      deck.push({ id: "parade_aut", name: "Parade d'Autorité", type: CARD_TYPES.PARRY, act: 1, buy: 2, desc: "Parade de l'attaque et met immédiatement fin au tour adverse." });
       deck.push({ id: "parade_rip", name: "Parade Riposte", type: CARD_TYPES.PARRY, act: 3, buy: 4, desc: "Parade l'attaque + riposte immédiate et TOUCHE !" });
       deck.push({ id: "parade_rip", name: "Parade Riposte", type: CARD_TYPES.PARRY, act: 3, buy: 4, desc: "Parade l'attaque + riposte immédiate et TOUCHE !" });
 
