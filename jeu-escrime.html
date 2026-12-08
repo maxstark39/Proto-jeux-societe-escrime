@@ -809,6 +809,10 @@
           <button class="btn btn-action" onclick="executeHumanRedoublement(${redoublementIdx})">Jouer Redoublement de Fente (Coût: 1⚡)</button>
           <button class="btn btn-pass" onclick="closeModal(); declineRedoublement();">Renoncer</button>
         `;
+        };
+
+        updateModalView();
+        m.style.display = "flex";
 
         window.executeHumanRedoublement = (cIdx) => {
           closeModal();
