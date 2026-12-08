@@ -18,8 +18,10 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 12px; }
 
-    header { text-align: center; margin-bottom: 12px; border-bottom: 2px solid #2f364a; padding-bottom: 6px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 2px solid #2f364a; padding-bottom: 8px; flex-wrap: wrap; gap: 10px; }
     header h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: 2px; }
+    .rules-btn { background: #2c3e50; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; padding: 7px 14px; border-radius: 6px; font-weight: bold; font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+    .rules-btn:hover { background: var(--accent); color: black; }
 
     /* Configuration */
     #setup-screen { max-width: 480px; margin: 40px auto; background: var(--panel-bg); padding: 25px; border-radius: 12px; border: 2px solid var(--accent); text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.6); }
@@ -87,8 +89,14 @@
 <body>
 
   <header>
-    <h1>EN GARDE !</h1>
-    <p>Le Jeu de Cartes et de Deckbuilding d'Escrime (Format 52 Cartes)</p>
+    <div>
+      <h1>EN GARDE !</h1>
+      <p style="font-size:0.85rem; color:#aaa;">Le Jeu de Cartes et de Deckbuilding d'Escrime (Format 52 Cartes)</p>
+    </div>
+    <!-- Bouton pour consulter les règles au format PDF -->
+    <a href="regle-jeu-escrime.pdf" target="_blank" class="rules-btn">
+      📖 Consulter les Règles (PDF)
+    </a>
   </header>
 
   <!-- ECRAN CONFIGURATION -->
@@ -135,7 +143,7 @@
     <!-- MARCHÉ DE L'ACADÉMIE -->
     <div class="market-panel">
       <div class="market-header">
-        <span>Académie d'Escrime (Marché - 3 cartes)</span>
+        <span>Académie d'Escrime (Marché - réapprovisionné au début de chaque tour)</span>
         <span style="color:#aaa;">Pioche Académie : <span id="academy-count">0</span></span>
       </div>
       <div class="market-cards" id="market-cards"></div>
@@ -357,15 +365,24 @@
       startPlayerTurn(isMatchStart);
     }
 
+    // Le marché ne se réapprovisionne qu'au début du tour !
     function refillMarket() {
+      let added = 0;
       while (marketCards.length < 3 && academyDeck.length > 0) {
         marketCards.push(academyDeck.pop());
+        added++;
+      }
+      if (added > 0) {
+        log(`🛒 <b>Académie :</b> Le marché est réapprovisionné à 3 cartes.`);
       }
     }
 
     function startPlayerTurn(isMatchStart = false) {
       const p = players[activePlayer];
       
+      // RÈGLE : Réapprovisionnement du marché au début de chaque tour
+      refillMarket();
+
       if (!isMatchStart) {
         const drawCount = p.getDrawCount();
         const maxHand = p.getMaxHand();
@@ -543,7 +560,7 @@
       });
     }
 
-    // ACHAT HUMAIN
+    // ACHAT HUMAIN (Sans réapprovisionnement immédiat)
     function promptBuyCard(marketIdx, cost) {
       const p = players[activePlayer];
       
@@ -560,7 +577,6 @@
       if (cost === 0) {
         let bought = marketCards.splice(marketIdx, 1)[0];
         applyCardGain(bought);
-        refillMarket();
         renderUI();
         return;
       }
@@ -571,7 +587,6 @@
         });
         let bought = marketCards.splice(marketIdx, 1)[0];
         applyCardGain(bought);
-        refillMarket();
         renderUI();
       });
     }
@@ -697,7 +712,7 @@
       renderUI();
     }
 
-    // --- ATTAQUE & RÉACTION (AVEC RÈGLES SPÉCIALES FLÈCHE & ESQUIVE) ---
+    // --- ATTAQUE & GESTION DE LA RÉACTION (FLÈCHE & REDOUBLEMENT FIABILISÉS) ---
     function triggerAttack(attacker, attackCard, onComplete = null) {
       const dist = getDistance();
       const opp = players[1 - attacker.id];
@@ -725,7 +740,6 @@
             movePlayer(attacker, 3);
           } else if (wasParried) {
             log(`💥 <b>Flèche bloquée au fer !</b> ${attacker.name} termine au corps-à-corps ! Les deux tireurs reculent d'une case.`);
-            // Corps-à-corps immédiat
             players[0].pos = Math.max(0, players[0].pos - 1);
             players[1].pos = Math.min(PISTE_LENGTH - 1, players[1].pos + 1);
             attacker.discard.push(attackCard);
@@ -735,7 +749,7 @@
           }
         }
 
-        // REDOUBLEMENT DE FENTE SI ESQUIVÉ
+        // REDOUBLEMENT DE FENTE FIABILISÉ
         if (wasDodged && attackCard.id !== "fleche") {
           handleRedoublementPrompt(attacker, attackCard, onComplete);
           return;
@@ -755,6 +769,7 @@
       }
     }
 
+    // GESTION DU REDOUBLEMENT DE FENTE (CORRIGÉE SANS VARIABLE NON DÉFINIE)
     function handleRedoublementPrompt(attacker, originalAttack, onComplete) {
       let redoublementIdx = attacker.hand.findIndex(c => c.id === "redoublement" && attacker.hand.length > c.act);
 
@@ -766,14 +781,22 @@
       }
 
       if (attacker.isBot) {
+        // Le bot utilise son Redoublement de fente
         let redoubCard = attacker.hand.splice(redoublementIdx, 1)[0];
         for (let i = 0; i < redoubCard.act; i++) {
-          if (bot.hand.length > 0) attacker.discard.push(attacker.hand.pop());
+          if (attacker.hand.length > 0) attacker.discard.push(attacker.hand.pop());
         }
         attacker.discard.push(redoubCard);
-        log(`⚡ <b>${attacker.name}</b> joue <b>Redoublement de Fente</b> ! Il avance d'une case et maintient son attaque !`);
+        log(`⚡ <b>${attacker.name}</b> joue <b>Redoublement de Fente</b> ! Il avance d'une case et maintient l'attaque !`);
         movePlayer(attacker, 1);
-        triggerAttack(attacker, originalAttack, onComplete);
+        
+        // Si le mouvement n'a pas provoqué de corps-à-corps ou sortie
+        if (getDistance() > 0 && activePlayer === attacker.id) {
+          triggerAttack(attacker, originalAttack, onComplete);
+        } else {
+          attacker.discard.push(originalAttack);
+          renderUI();
+        }
       } else {
         showModal(`
           <h3 style="color:var(--accent);">L'adversaire a esquivé !</h3>
@@ -790,7 +813,13 @@
             attacker.discard.push(redoubCard);
             log(`⚡ <b>${attacker.name}</b> joue <b>Redoublement de Fente</b> ! Il avance d'une case et poursuit l'attaque !`);
             movePlayer(attacker, 1);
-            triggerAttack(attacker, originalAttack, onComplete);
+            
+            if (getDistance() > 0 && activePlayer === attacker.id) {
+              triggerAttack(attacker, originalAttack, onComplete);
+            } else {
+              attacker.discard.push(originalAttack);
+              renderUI();
+            }
           });
         };
 
@@ -1037,7 +1066,7 @@
         return;
       }
 
-      // 4. ACHETER EN PRIORITÉ LES CARTES PHYSIOLOGIE (100% AUTONOME, SANS MODALE)
+      // 4. ACHETER EN PRIORITÉ LES CARTES PHYSIOLOGIE (100% AUTONOME SANS REFILL IMMÉDIAT)
       let discount = bot.getDiscount();
       let permBuyIdx = marketCards.findIndex(c => c.type === CARD_TYPES.PERM && bot.hand.length >= Math.max(0, c.buy - discount));
       if (permBuyIdx !== -1) {
@@ -1048,13 +1077,11 @@
         }
         bot.permanents.push(card);
         log(`🤖 <b>${bot.name}</b> recrute <b>${card.name}</b> et l'active immédiatement devant lui !`);
-        refillMarket();
         renderUI();
         setTimeout(botActionLoop, 800);
         return;
       }
 
-      // Ou acheter une attaque / parade si le bot a de la réserve en main
       let buyIdx = marketCards.findIndex(c => {
         let cost = Math.max(0, c.buy - discount);
         return bot.hand.length >= cost + 2 && (c.type === CARD_TYPES.ATTACK || c.type === CARD_TYPES.PARRY);
@@ -1068,13 +1095,12 @@
         }
         bot.discard.push(card);
         log(`🤖 <b>${bot.name}</b> recrute <b>${card.name}</b> pour sa défausse.`);
-        refillMarket();
         renderUI();
         setTimeout(botActionLoop, 800);
         return;
       }
 
-      // 5. DÉPLACEMENT TACTIQUE PRUDENT
+      // 5. DÉPLACEMENT TACTIQUE PRUDENT (Ne va jamais à distance 1 sans frapper)
       let moveIdx = bot.hand.findIndex(c => (c.id === "marche" || c.id === "passe_av") && bot.hand.length > c.act);
       if (moveIdx !== -1) {
         let card = bot.hand[moveIdx];
@@ -1082,7 +1108,7 @@
         let futureDist = dist - step;
 
         if (futureDist === 1) {
-          // Interdit d'aller à distance 1 sans pouvoir attaquer !
+          // Interdit d'aller à distance 1 sans attaquer
         } else if (futureDist >= 2) {
           let simulatedHand = [...bot.hand];
           simulatedHand.splice(moveIdx, 1);
