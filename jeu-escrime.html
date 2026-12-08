@@ -738,8 +738,8 @@
             movePlayer(attacker, 3);
           } else if (wasParried) {
             log(`💥 <b>Flèche bloquée au fer !</b> ${attacker.name} termine au corps-à-corps ! Les deux tireurs reculent d'une case.`);
-            players[0].pos = Math.max(0, players[0].pos - 1);
-            players[1].pos = Math.min(PISTE_LENGTH - 1, players[1].pos + 1);
+            players[0].pos = Math.max(0, opp.pos - 1);
+            players[1].pos = Math.min(PISTE_LENGTH - 1, opp.pos + 1);
             attacker.discard.push(attackCard);
             renderUI();
             endTurn(activePlayer);
