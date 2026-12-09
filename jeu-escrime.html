@@ -19,13 +19,13 @@
     body { background: var(--bg); color: var(--text); padding: 1.2vw; }
 
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2vw; border-bottom: 0.2vw solid #2f364a; padding-bottom: 0.8vw; flex-wrap: wrap; gap: 1vw; }
-    header h1 { font-size: 1.8rem; color: var(--accent); letter-spacing: 0.2vw; }
-    .rules-btn { background: #2c3e50; border: 0.1vw solid var(--accent); color: var(--accent); text-decoration: none; padding: 0.7vw 1.4vw; border-radius: 0.6vw; font-weight: bold; font-size: 0.9rem; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.6vw; }
+    header h1 { font-size: 1.8vw; color: var(--accent); letter-spacing: 0.2vw; }
+    .rules-btn { background: #2c3e50; border: 0.1vw solid var(--accent); color: var(--accent); text-decoration: none; padding: 0.7vw 1.4vw; border-radius: 0.6vw; font-weight: bold; font-size: 0.9vw; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.6vw; }
     .rules-btn:hover { background: var(--accent); color: black; }
 
     /* Configuration */
     #setup-screen { max-width: 480px; margin: 4vw auto; background: var(--panel-bg); padding: 2.5vw; border-radius: 1.2vw; border: 0.2vw solid var(--accent); text-align: center; box-shadow: 0 0.8vw 2vw rgba(0,0,0,0.6); }
-    .btn { padding: 0.9vw 10.6vw; border: none; border-radius: 0.6vw; font-weight: bold; cursor: pointer; transition: 0.2s; background: #3e4860; color: white; font-size: 0.95rem; margin: 0.6vw 0; }
+    .btn { padding: 0.9vw 1.6vw; border: none; border-radius: 0.6vw; font-weight: bold; cursor: pointer; transition: 0.2s; background: #3e4860; color: white; font-size: 0.95vw; margin: 0.6vw 0; }
     .btn:hover { filter: brightness(1.2); }
     .btn-action { background: var(--accent); color: black; }
     .btn-danger { background: var(--p2-col); }
@@ -34,36 +34,36 @@
     #game-screen { display: none; }
     
     .status-bar { display: flex; justify-content: space-around; align-items: center; background: #0c0e14; padding: 1vw; border-radius: 0.8vw; margin-bottom: 1.2vw; border: 0.1vw solid #2a3144; font-weight: bold; flex-wrap: wrap; gap: 0.8vw; }
-    .score-badge { font-size: 1.15rem; display: flex; align-items: center; gap: 0.6vw; }
+    .score-badge { font-size: 1.15vw; display: flex; align-items: center; gap: 0.6vw; }
 
-    .acting-banner { width: 100%; text-align: center; padding: 0.8vw; font-size: 1.05rem; font-weight: bold; border-radius: 0.6vw; margin-bottom: 1.2vw; }
+    .acting-banner { width: 100%; text-align: center; padding: 0.8vw; font-size: 1.05vw; font-weight: bold; border-radius: 0.6vw; margin-bottom: 1.2vw; }
     .acting-banner.p1-turn { background: var(--p1-col); color: white; }
     .acting-banner.p2-turn { background: var(--p2-col); color: white; }
 
     /* Piste d'Escrime (8 cases) */
     .piste-container { background: #0b0d13; border: 0.2vw solid #2f364a; border-radius: 1vw; padding: 1.4vw 0.8vw; margin-bottom: 1.5vw; text-align: center; }
     .piste-track { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.6vw; max-width: 600px; margin: 0 auto; height: 60.5vw; background: #1a1e29; border-radius: 0.6vw; padding: 0.5vw; border: 0.1vw solid #333a4d; }
-    .piste-cell { position: relative; background: #242938; border-radius: 0.5vw; border: 0.1vw dashed #3a4257; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; color: #777; font-weight: bold; }
+    .piste-cell { position: relative; background: #242938; border-radius: 0.5vw; border: 0.1vw dashed #3a4257; display: flex; align-items: center; justify-content: center; font-size: 0.85vw; color: #777; font-weight: bold; }
     .piste-cell.start-p1 { border-color: var(--p1-col); border-style: solid; border-width: 0.2vw; }
     .piste-cell.start-p2 { border-color: var(--p2-col); border-style: solid; border-width: 0.2vw; }
-    .fencer-token { width: 30.8vw; height: 30.8vw; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: bold; position: absolute; z-index: 5; box-shadow: 0 0 1vw rgba(0,0,0,0.8); }
+    .fencer-token { width: 3.8vw; height: 3.8vw; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3vw; font-weight: bold; position: absolute; z-index: 5; box-shadow: 0 0 1vw rgba(0,0,0,0.8); }
     .fencer-p1 { background: var(--p1-col); border: 0.2vw solid white; left: 50%; transform: translateX(-50%); }
     .fencer-p2 { background: var(--p2-col); border: 0.2vw solid white; left: 50%; transform: translateX(-50%); }
 
     /* Marché */
     .market-panel { background: var(--panel-bg); border-radius: 0.8vw; padding: 1vw 1.4vw; border: 0.1vw solid #30374b; margin-bottom: 1.2vw; }
-    .market-header { font-size: 0.95rem; font-weight: bold; color: var(--accent); margin-bottom: 0.8vw; display: flex; justify-content: space-between; }
+    .market-header { font-size: 0.95vw; font-weight: bold; color: var(--accent); margin-bottom: 0.8vw; display: flex; justify-content: space-between; }
     .market-cards { display: flex; gap: 1vw; flex-wrap: wrap; }
 
     /* Cartes */
-    .card { width: 140.5vw; height: 180.5vw; background: var(--card-bg); border-radius: 0.8vw; border: 0.2vw solid #4a546f; padding: 0.8vw; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.8rem; cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
+    .card { width: 14.5vw; height: 18.5vw; background: var(--card-bg); border-radius: 0.8vw; border: 0.2vw solid #4a546f; padding: 0.8vw; display: flex; flex-direction: column; justify-content: space-between; font-size: 0.8vw; cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
     .card:hover { transform: translateY(-0.4vw); border-color: var(--accent); box-shadow: 0 0.6vw 1.2vw rgba(0,0,0,0.4); }
     .card.selected-for-discard { border-color: #e74c3c !important; box-shadow: 0 0 1vw #e74c3c; opacity: 0.6; }
     .card.disabled { opacity: 0.35; cursor: not-allowed; transform: none; border-color: #333; }
-    .card-title { font-weight: bold; font-size: 0.85rem; border-bottom: 0.1vw solid #444; padding-bottom: 0.3vw; }
-    .card-type { font-size: 0.68rem; color: #aaa; text-transform: uppercase; margin-top: 0.2vw; }
-    .card-desc { font-size: 0.72rem; line-height: 1.15; margin: 0.4vw 0; color: #ddd; flex-grow: 1; }
-    .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: 0.1vw solid #444; padding-top: 0.3vw; font-size: 0.75rem; }
+    .card-title { font-weight: bold; font-size: 0.85vw; border-bottom: 0.1vw solid #444; padding-bottom: 0.3vw; }
+    .card-type { font-size: 0.68vw; color: #aaa; text-transform: uppercase; margin-top: 0.2vw; }
+    .card-desc { font-size: 0.72vw; line-height: 1.15; margin: 0.4vw 0; color: #ddd; flex-grow: 1; }
+    .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: 0.1vw solid #444; padding-top: 0.3vw; font-size: 0.75vw; }
 
     /* Tireurs */
     .duel-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vw; margin-bottom: 1.2vw; }
@@ -71,19 +71,19 @@
     .player-box { background: var(--panel-bg); border-radius: 1vw; padding: 1.2vw; border: 0.2vw solid #2e3547; position: relative; }
     .player-box.active-turn { border-color: var(--gold); box-shadow: 0 0 1.4vw rgba(241, 196, 15, 0.4); }
 
-    .permanents-zone { display: flex; gap: 0.6vw; margin: 0.6vw 0; min-height: 20.8vw; flex-wrap: wrap; }
-    .perm-badge { background: #27ae60; color: white; padding: 0.3vw 0.8vw; border-radius: 1.2vw; font-size: 0.75rem; font-weight: bold; }
+    .permanents-zone { display: flex; gap: 0.6vw; margin: 0.6vw 0; min-height: 2.8vw; flex-wrap: wrap; }
+    .perm-badge { background: #27ae60; color: white; padding: 0.3vw 0.8vw; border-radius: 1.2vw; font-size: 0.75vw; font-weight: bold; }
 
-    .hand-cards { display: flex; gap: 0.8vw; flex-wrap: wrap; min-height: 190.5vw; padding: 0.8vw; background: #131620; border-radius: 0.8vw; border: 0.1vw solid #252b3a; }
+    .hand-cards { display: flex; gap: 0.8vw; flex-wrap: wrap; min-height: 19.5vw; padding: 0.8vw; background: #131620; border-radius: 0.8vw; border: 0.1vw solid #252b3a; }
 
     /* Journal */
     .log-panel { background: var(--panel-bg); border-radius: 0.8vw; padding: 1vw; border: 0.1vw solid #30374b; }
-    .log-box { height: 13vw; overflow-y: auto; background: #0c0e14; padding: 0.8vw; border-radius: 0.6vw; font-size: 0.8rem; border: 0.1vw solid #202533; }
+    .log-box { height: 13vw; overflow-y: auto; background: #0c0e14; padding: 0.8vw; border-radius: 0.6vw; font-size: 0.8vw; border: 0.1vw solid #202533; }
     .log-entry { margin-bottom: 0.4vw; border-bottom: 0.1vw solid #1a1e29; padding-bottom: 0.2vw; }
 
     /* Modale */
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; z-index: 100; }
-    .modal-content { background: var(--panel-bg); padding: 20.2vw; border-radius: 1.2vw; width: 92%; max-width: 500px; border: 0.2vw solid var(--accent); text-align: center; }
+    .modal-content { background: var(--panel-bg); padding: 2.2vw; border-radius: 1.2vw; width: 92%; max-width: 500px; border: 0.2vw solid var(--accent); text-align: center; }
   </style>
 </head>
 <body>
@@ -91,7 +91,7 @@
   <header>
     <div>
       <h1>EN GARDE ! PRETS ? ALLER !</h1>
-      <p style="font-size:0.85rem; color:#aaa;">Le jeu de cartes et de deckbuilding d'Escrime (Format 52 Cartes)</p>
+      <p style="font-size:0.85vw; color:#aaa;">Le jeu de cartes et de deckbuilding d'Escrime (Format 52 Cartes)</p>
     </div>
     <!-- Bouton pour consulter les règles au format PDF -->
     <a href="regle-jeu-escrime.pdf" target="_blank" class="rules-btn">
@@ -110,7 +110,7 @@
       </select>
     </div>
 
-    <button class="btn btn-action" onclick="startGame()" style="width:100%; font-size:1.1rem; padding:1.2vw;">En Garde ! Prêts ? Allez !</button>
+    <button class="btn btn-action" onclick="startGame()" style="width:100%; font-size:1.1vw; padding:1.2vw;">En Garde ! Prêts ? Allez !</button>
   </div>
 
   <!-- ECRAN DE JEU -->
@@ -126,7 +126,7 @@
       <div class="score-badge" style="color:var(--p1-col)">
         🤺 Joueur 1 : <span id="score-p1" style="color:white">0</span> / 5 Touches
       </div>
-      <div>Distance : <span id="distance-display" style="color:var(--gold); font-size:1.2rem;">3</span> cases</div>
+      <div>Distance : <span id="distance-display" style="color:var(--gold); font-size:1.2vw;">3</span> cases</div>
       <div class="score-badge" style="color:var(--p2-col)">
         🤺 <span id="name-p2">Joueur 2</span> : <span id="score-p2" style="color:white">0</span> / 5 Touches
       </div>
@@ -134,7 +134,7 @@
 
     <!-- PISTE D'ESCRIME (8 CASES) -->
     <div class="piste-container">
-      <div style="font-size:0.85rem; font-weight:bold; margin-bottom:0.6vw; color:#aaa;">Piste d'Escrime (8 Cases - Remise en garde aux cases 3 et 6, distance de 3)</div>
+      <div style="font-size:0.85vw; font-weight:bold; margin-bottom:0.6vw; color:#aaa;">Piste d'Escrime (8 Cases - vwise en garde aux cases 3 et 6, distance de 3)</div>
       <div class="piste-track" id="piste-track"></div>
     </div>
 
@@ -153,10 +153,10 @@
       <div class="player-box" id="box-p1">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h3 style="color:var(--p1-col)">Joueur 1</h3>
-          <span style="font-size:0.8rem; color:#aaa;">Deck : <span id="deck-p1">0</span> | Défausse : <span id="discard-p1">0</span></span>
+          <span style="font-size:0.8vw; color:#aaa;">Deck : <span id="deck-p1">0</span> | Défausse : <span id="discard-p1">0</span></span>
         </div>
         <div class="permanents-zone" id="perms-p1"></div>
-        <div style="font-size:0.85rem; margin:0.6vw 0; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:0.85vw; margin:0.6vw 0; display:flex; justify-content:space-between; align-items:center;">
           <span>Main (<span id="hand-count-p1">0</span> / <span id="max-hand-p1">5</span>) :</span>
           <button class="btn btn-action" id="btn-end-p1" onclick="endTurn(0)">Finir mon tour</button>
         </div>
@@ -167,10 +167,10 @@
       <div class="player-box" id="box-p2">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <h3 style="color:var(--p2-col)" id="label-p2">Joueur 2</h3>
-          <span style="font-size:0.8rem; color:#aaa;">Deck : <span id="deck-p2">0</span> | Défausse : <span id="discard-p2">0</span></span>
+          <span style="font-size:0.8vw; color:#aaa;">Deck : <span id="deck-p2">0</span> | Défausse : <span id="discard-p2">0</span></span>
         </div>
         <div class="permanents-zone" id="perms-p2"></div>
-        <div style="font-size:0.85rem; margin:0.6vw 0; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:0.85vw; margin:0.6vw 0; display:flex; justify-content:space-between; align-items:center;">
           <span>Main (<span id="hand-count-p2">0</span> / <span id="max-hand-p2">5</span>) :</span>
           <button class="btn btn-action" id="btn-end-p2" onclick="endTurn(1)">Finir mon tour</button>
         </div>
@@ -180,7 +180,7 @@
 
     <!-- JOURNAL DE COMBAT -->
     <div class="log-panel">
-      <div style="font-size:0.85rem; font-weight:bold; color:var(--accent); margin-bottom:0.4vw;">Journal de l'Assaut :</div>
+      <div style="font-size:0.85vw; font-weight:bold; color:var(--accent); margin-bottom:0.4vw;">Journal de l'Assaut :</div>
       <div class="log-box" id="log-box"></div>
     </div>
 
@@ -306,7 +306,7 @@
           if (this.discard.length === 0) return null;
           this.deck = shuffle([...this.discard]);
           this.discard = [];
-          log(`🔄 ${this.name} remélange sa défausse pour former une nouvelle pioche.`);
+          log(`🔄 ${this.name} vwélange sa défausse pour former une nouvelle pioche.`);
         }
         return this.deck.pop();
       }
@@ -513,7 +513,7 @@
         
         if (isHiddenBot) {
           cardEl.className = "card disabled";
-          cardEl.innerHTML = `<div style="text-align:center; margin:auto; font-size:2rem;">🤺</div>`;
+          cardEl.innerHTML = `<div style="text-align:center; margin:auto; font-size:2vw;">🤺</div>`;
         } else {
           const canPlay = isCurrentActive && !isWaitingReaction && (p.hand.length > card.act);
           cardEl.className = `card ${canPlay ? '' : 'disabled'}`;
@@ -597,13 +597,13 @@
       function updateModalView() {
         b.innerHTML = `
           <h3 style="color:var(--accent);">Payer le coût en Énergie</h3>
-          <p style="margin:0.8vw 0; font-size:0.9rem;">Défaussez <b>${neededCount}</b> autre(s) carte(s) de votre main pour payer l'action :</p>
+          <p style="margin:0.8vw 0; font-size:0.9vw;">Défaussez <b>${neededCount}</b> autre(s) carte(s) de votre main pour payer l'action :</p>
           <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin:1.2vw 0;">
             ${player.hand.map((c, i) => {
               if (excludeIndices.includes(i)) return '';
               let isSel = selected.includes(i);
               return `
-                <div class="card ${isSel ? 'selected-for-discard' : ''}" style="width:11vw; height:14vw; font-size:0.7rem;" onclick="toggleDiscardCard(${i})">
+                <div class="card ${isSel ? 'selected-for-discard' : ''}" style="width:11vw; height:14vw; font-size:0.7vw;" onclick="toggleDiscardCard(${i})">
                   <div class="card-title">${c.name}</div>
                   <div class="card-desc">${c.desc}</div>
                 </div>
@@ -854,7 +854,7 @@
         `;
       } else {
         modalHtml += `
-          <p style="font-size:0.9rem;">Choisissez une réponse défensive de votre main :</p>
+          <p style="font-size:0.9vw;">Choisissez une réponse défensive de votre main :</p>
           <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin:1.5vw 0;">
             ${validReactions.map(r => `
               <button class="btn" style="background:#27ae60;" onclick="executeHumanReaction(${r.handIdx}, ${r.isDodge})">
@@ -1136,7 +1136,7 @@
       }
 
       // 6. FIN DE TOUR EN GARDE SÉCURISÉE
-      log(`🤖 <b>${bot.name}</b> se remet en garde et conserve ses cartes pour se défendre.`);
+      log(`🤖 <b>${bot.name}</b> se vwet en garde et conserve ses cartes pour se défendre.`);
       setTimeout(() => endTurn(1), 600);
     }
 
@@ -1165,9 +1165,9 @@
     function showGameOver(winner) {
       const m = document.getElementById("modal");
       document.getElementById("modal-body").innerHTML = `
-        <h2 style="color:var(--gold); font-size:1.8rem;">🏆 VICTOIRE !</h2>
-        <p style="margin:1.5vw 0; font-size:1.15rem;"><b>${winner.name}</b> remporte l'assaut avec <b>5 Touches</b> !</p>
-        <button class="btn btn-action" onclick="location.reload()" style="font-size:1rem; padding:1vw 2vw;">Nouvel Assaut</button>
+        <h2 style="color:var(--gold); font-size:1.8vw;">🏆 VICTOIRE !</h2>
+        <p style="margin:1.5vw 0; font-size:1.15vw;"><b>${winner.name}</b> vwporte l'assaut avec <b>5 Touches</b> !</p>
+        <button class="btn btn-action" onclick="location.reload()" style="font-size:1vw; padding:1vw 2vw;">Nouvel Assaut</button>
       `;
       m.style.display = "flex";
     }
@@ -1175,8 +1175,8 @@
     function showTouch(scorer) {
       const m = document.getElementById("modal");
       document.getElementById("modal-body").innerHTML = `
-        <p style="margin:1.5vw 0; font-size:1.15rem;"><b>${scorer.name}</b> a marqué une touche !</p>
-        <button class="btn btn-action" onclick="closeModal();" style="font-size:1rem; padding:1vw 2vw;">Continuer</button>
+        <p style="margin:1.5vw 0; font-size:1.15vw;"><b>${scorer.name}</b> a marqué une touche !</p>
+        <button class="btn btn-action" onclick="closeModal();" style="font-size:1vw; padding:1vw 2vw;">Continuer</button>
       `;
       m.style.display = "flex";
     }
