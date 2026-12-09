@@ -605,7 +605,7 @@
               if (excludeIndices.includes(i)) return '';
               let isSel = selected.includes(i);
               return `
-                <div class="card ${isSel ? 'selected-for-discard' : ''}" style="width: min(11vw,11vh); height: min(14vw,14vh); font-size:1.1vw;" onclick="toggleDiscardCard(${i})">
+                <div class="card ${isSel ? 'selected-for-discard' : ''}" style="width: min(11vw,11vh); height: min(14vw,14vh); font-size:min(1.1vw,1.1vh);" onclick="toggleDiscardCard(${i})">
                   <div class="card-title">${c.name}</div>
                   <div class="card-desc">${c.desc}</div>
                 </div>
