@@ -67,7 +67,8 @@
     .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: min(0.1vw,0.1vh) solid #444; padding-top: min(0.3vw,0.3vh); font-size: min(1.1vw,1.1vh); }
 
     /* Tireurs */
-    .duel-layout { grid-template-columns: 1fr; }
+    .duel-layout { grid-template-columns: 1fr ; }
+    @media (orientation: landscape) { .duel-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vw; margin-bottom: 1.2vw; } }
     .player-box { background: var(--panel-bg); border-radius: min(1vw,1vh); padding: min(1.2vw,1.2vh); border: min(0.2vw,0.2vh) solid #2e3547; position: relative; }
     .player-box.active-turn { border-color: var(--gold); box-shadow: 0 0 1.4vw rgba(241, 196, 15, 0.4); }
 
