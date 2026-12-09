@@ -66,8 +66,7 @@
     .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: 0.1vw solid #444; padding-top: 0.3vw; font-size: 1.1vw; }
 
     /* Tireurs */
-    .duel-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2vw; margin-bottom: 1.2vw; }
-    @media (max-width: 900px) { .duel-layout { grid-template-columns: 1fr; } }
+    .duel-layout { grid-template-columns: 1fr; }
     .player-box { background: var(--panel-bg); border-radius: 1vw; padding: 1.2vw; border: 0.2vw solid #2e3547; position: relative; }
     .player-box.active-turn { border-color: var(--gold); box-shadow: 0 0 1.4vw rgba(241, 196, 15, 0.4); }
 
@@ -138,7 +137,7 @@
 
     <!-- PISTE D'ESCRIME (8 CASES) -->
     <div class="piste-container">
-      <div style="font-size:1.5vw; font-weight:bold; margin-bottom:0.6vw; color:#aaa;">Piste d'Escrime (8 Cases - vwise en garde aux cases 3 et 6, distance de 3)</div>
+      <div style="font-size:1.5vw; font-weight:bold; margin-bottom:0.6vw; color:#aaa;">Piste d'Escrime (8 Cases - prise en garde aux cases 3 et 6, distance de 3)</div>
       <div class="piste-track" id="piste-track"></div>
     </div>
 
@@ -310,7 +309,7 @@
           if (this.discard.length === 0) return null;
           this.deck = shuffle([...this.discard]);
           this.discard = [];
-          log(`🔄 ${this.name} vwélange sa défausse pour former une nouvelle pioche.`);
+          log(`🔄 ${this.name} remélange sa défausse pour former une nouvelle pioche.`);
         }
         return this.deck.pop();
       }
@@ -1170,7 +1169,7 @@
       const m = document.getElementById("modal");
       document.getElementById("modal-body").innerHTML = `
         <h2 style="color:var(--gold); font-size:1.8vw;">🏆 VICTOIRE !</h2>
-        <p style="margin:1.5vw 0; font-size:1.7vw;"><b>${winner.name}</b> vwporte l'assaut avec <b>5 Touches</b> !</p>
+        <p style="margin:1.5vw 0; font-size:1.7vw;"><b>${winner.name}</b> remporte l'assaut avec <b>5 Touches</b> !</p>
         <button class="btn btn-action" onclick="location.reload()" style="font-size:1.6vw; padding:1vw 2vw;">Nouvel Assaut</button>
       `;
       m.style.display = "flex";
