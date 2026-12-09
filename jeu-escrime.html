@@ -16,16 +16,16 @@
       --text: #ecf0f1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 1.2vw; }
+    body { background: var(--bg); color: var(--text); padding: min(1.2vw,1.2vh); }
 
-    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2vw; border-bottom: 0.2vw solid #2f364a; padding-bottom: 0.8vw; flex-wrap: wrap; gap: 1vw; }
-    header h1 { font-size: 2.5vw; color: var(--accent); letter-spacing: 0.2vw; }
-    .rules-btn { background: #2c3e50; border: 0.1vw solid var(--accent); color: var(--accent); text-decoration: none; padding: 0.7vw 1.4vw; border-radius: 0.6vw; font-weight: bold; font-size: 1.5vw; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.6vw; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: min(1.2vw,1.2vh); border-bottom: min(0.2vw,0.2vh) solid #2f364a; padding-bottom: min(0.8vw,0.8vh); flex-wrap: wrap; gap: min(1vw,1vh); }
+    header h1 { font-size: min(2.5vw,2.5vh); color: var(--accent); letter-spacing: min(0.2vw,0.2vh); }
+    .rules-btn { background: #2c3e50; border: min(0.1vw,0.1vh) solid var(--accent); color: var(--accent); text-decoration: none; padding: min(0.7vw,0.7vh); border-radius: min(0.6vw,0.6vh); font-weight: bold; font-size: min(1.5vw,1.5vh); transition: 0.2s; display: inline-flex; align-items: center; gap: min(0.6vw,0.6vh); }
     .rules-btn:hover { background: var(--accent); color: black; }
 
     /* Configuration */
-    #setup-screen { margin: 4vw auto; background: var(--panel-bg); padding: 2.5vw; border-radius: 1.2vw; border: 0.2vw solid var(--accent); text-align: center; box-shadow: 0 0.8vw 2vw rgba(0,0,0,0.6); }
-    .btn { padding: 0.9vw 1.6vw; border: none; border-radius: 0.6vw; font-weight: bold; cursor: pointer; transition: 0.2s; background: #3e4860; color: white; font-size: 1.5vw; margin: 0.6vw 0; }
+    #setup-screen { margin: min(4vw,4vh) auto; background: var(--panel-bg); padding: min(2.5vw,2.5vh); border-radius: min(1.2vw,1.2vh); border: min(0.2vw,0.2vh) solid var(--accent); text-align: center; box-shadow: 0 min(0.6vw,0.6vh) 2vw rgba(0,0,0,0.6); }
+    .btn { padding: min(0.9vw,0.9vh); border: none; border-radius: min(0.6vw,0.6vh); font-weight: bold; cursor: pointer; transition: 0.2s; background: #3e4860; color: white; font-size: min(1.5vw,1.5vh); margin: min(0.6vw,0.6vh) 0; }
     .btn:hover { filter: brightness(1.2); }
     .btn-action { background: var(--accent); color: black; }
     .btn-danger { background: var(--p2-col); }
@@ -33,56 +33,56 @@
     /* Jeu */
     #game-screen { display: none; }
     
-    .status-bar { display: flex; justify-content: space-around; align-items: center; background: #0c0e14; padding: 1vw; border-radius: 0.8vw; margin-bottom: 1.2vw; border: 0.1vw solid #2a3144; font-weight: bold; flex-wrap: wrap; gap: 0.8vw; }
-    .score-badge { font-size: 1.7vw; display: flex; align-items: center; gap: 0.6vw; }
+    .status-bar { display: flex; justify-content: space-around; align-items: center; background: #0c0e14; padding: min(1vw,1vh); border-radius: min(0.8vw,0.8vh); margin-bottom: min(1.2vw,1.2vh); border: min(0.1vw,0.1vh) solid #2a3144; font-weight: bold; flex-wrap: wrap; gap: min(0.8vw,0.8vh); }
+    .score-badge { font-size: min(1.7vw,1.7vh); display: flex; align-items: center; gap: min(0.6vw,0.6vh); }
 
-    .acting-banner { width: 100%; text-align: center; padding: 0.8vw; font-size: 1.7vw; font-weight: bold; border-radius: 0.6vw; margin-bottom: 1.2vw; }
+    .acting-banner { width: 100%; text-align: center; padding: min(0.8vw,0.8vh); font-size: min(1.7vw,1.7vh); font-weight: bold; border-radius: min(0.6vw,0.6vh); margin-bottom: min(1.2vw,1.2vh); }
     .acting-banner.p1-turn { background: var(--p1-col); color: white; }
     .acting-banner.p2-turn { background: var(--p2-col); color: white; }
 	.head-banner {display: flex;}
 
     /* Piste d'Escrime (8 cases) */
-    .piste-container { background: #0b0d13; border: 0.2vw solid #2f364a; border-radius: 1vw; padding: 1.4vw 0.8vw; margin-bottom: 1.5vw; text-align: center; }
-    .piste-track { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.6vw; margin: 0 auto; height: 6.5vw; background: #1a1e29; border-radius: 0.6vw; padding: 0.5vw; border: 0.1vw solid #333a4d; }
-    .piste-cell { position: relative; background: #242938; border-radius: 0.5vw; border: 0.1vw dashed #3a4257; display: flex; align-items: center; justify-content: center; font-size: 1.5vw; color: #777; font-weight: bold; }
-    .piste-cell.start-p1 { border-color: var(--p1-col); border-style: solid; border-width: 0.2vw; }
-    .piste-cell.start-p2 { border-color: var(--p2-col); border-style: solid; border-width: 0.2vw; }
-    .fencer-token { width: 3.8vw; height: 3.8vw; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2vw; font-weight: bold; position: absolute; z-index: 5; box-shadow: 0 0 1vw rgba(0,0,0,0.8); }
-    .fencer-p1 { background: var(--p1-col); border: 0.2vw solid white; left: 50%; transform: translateX(-50%); }
-    .fencer-p2 { background: var(--p2-col); border: 0.2vw solid white; left: 50%; transform: translateX(-50%); }
+    .piste-container { background: #0b0d13; border: min(0.2vw,0.2vh) solid #2f364a; border-radius: min(1vw,1vh); padding: min(1.4vw,1.4vh); margin-bottom: min(1.5vw,1.5vh); text-align: center; }
+    .piste-track { display: grid; grid-template-columns: repeat(8, 1fr); gap: min(0.6vw,0.6vh); margin: 0 auto; height: 6.5vw; background: #1a1e29; border-radius: min(0.6vw,0.6vh); padding: min(0.5vw,0.5vh); border: min(0.1vw,0.1vh) solid #333a4d; }
+    .piste-cell { position: relative; background: #242938; border-radius: min(0.5vw,0.5vh); border: min(0.1vw,0.1vh) dashed #3a4257; display: flex; align-items: center; justify-content: center; font-size: min(1.5vw,1.5vh); color: #777; font-weight: bold; }
+    .piste-cell.start-p1 { border-color: var(--p1-col); border-style: solid; border-width: min(0.2vw,0.2vh); }
+    .piste-cell.start-p2 { border-color: var(--p2-col); border-style: solid; border-width: min(0.2vw,0.2vh); }
+    .fencer-token { width: min(4vw,4vh); height: min(4vw,4vh); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2vw; font-weight: bold; position: absolute; z-index: 5; box-shadow: 0 0 1vw rgba(0,0,0,0.8); }
+    .fencer-p1 { background: var(--p1-col); border: min(0.2vw,0.2vh) solid white; left: 50%; transform: translateX(-50%); }
+    .fencer-p2 { background: var(--p2-col); border: min(0.2vw,0.2vh) solid white; left: 50%; transform: translateX(-50%); }
 
     /* Marché */
-    .market-panel { background: var(--panel-bg); border-radius: 0.8vw; padding: 1vw 1.4vw; border: 0.1vw solid #30374b; margin-bottom: 1.2vw; }
-    .market-header { font-size: 1.5vw; font-weight: bold; color: var(--accent); margin-bottom: 0.8vw; justify-content: space-between; }
-    .market-cards { display: flex; gap: 1vw; flex-wrap: wrap; }
+    .market-panel { background: var(--panel-bg); border-radius: min(0.8vw,0.8vh); padding: min(1vw,1vh); border: min(0.1vw,0.1vh) solid #30374b; margin-bottom: min(1.2vw,1.2vh); }
+    .market-header { font-size: min(1.5vw,1.5vh); font-weight: bold; color: var(--accent); margin-bottom: min(0.8vw,0.8vh); justify-content: space-between; }
+    .market-cards { display: flex; gap: min(1vw,1vh); flex-wrap: wrap; }
 
     /* Cartes */
-    .card { width: 14.5vw; height: 18.5vw; background: var(--card-bg); border-radius: 0.8vw; border: 0.2vw solid #4a546f; padding: 0.8vw; display: flex; flex-direction: column; justify-content: space-between; font-size: 1.4vw; cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
+    .card { width: 14.5vw; height: 18.5vw; background: var(--card-bg); border-radius: min(0.8vw,0.8vh); border: min(0.2vw,0.2vh) solid #4a546f; padding: min(0.8vw,0.8vh); display: flex; flex-direction: column; justify-content: space-between; font-size: min(1.4vw,1.4vh); cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
     .card:hover { transform: translateY(-0.4vw); border-color: var(--accent); box-shadow: 0 0.6vw 1.2vw rgba(0,0,0,0.4); }
     .card.selected-for-discard { border-color: #e74c3c !important; box-shadow: 0 0 1vw #e74c3c; opacity: 0.6; }
     .card.disabled { opacity: 0.35; cursor: not-allowed; transform: none; border-color: #333; }
-    .card-title { font-weight: bold; font-size: 1.7vw; border-bottom: 0.1vw solid #444; padding-bottom: 0.3vw; }
-    .card-type { font-size: 1.2vw; color: #aaa; text-transform: uppercase; margin-top: 0.2vw; }
-    .card-desc { font-size: 1.2vw; line-height: 1.15; margin: 0.4vw 0; color: #ddd; flex-grow: 1; }
-    .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: 0.1vw solid #444; padding-top: 0.3vw; font-size: 1.1vw; }
+    .card-title { font-weight: bold; font-size: min(1.7vw,1.7vh); border-bottom: min(0.1vw,0.1vh) solid #444; padding-bottom: min(0.3vw,0.3vh); }
+    .card-type { font-size: min(1.2vw,1.2vh); color: #aaa; text-transform: uppercase; margin-top: min(0.2vw,0.2vh); }
+    .card-desc { font-size: min(1.2vw,1.2vh); line-height: 1.15; margin: min(0.4vw,0.4vh) 0; color: #ddd; flex-grow: 1; }
+    .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: min(0.1vw,0.1vh) solid #444; padding-top: min(0.3vw,0.3vh); font-size: min(1.1vw,1.1vh); }
 
     /* Tireurs */
     .duel-layout { grid-template-columns: 1fr; }
-    .player-box { background: var(--panel-bg); border-radius: 1vw; padding: 1.2vw; border: 0.2vw solid #2e3547; position: relative; }
+    .player-box { background: var(--panel-bg); border-radius: min(1vw,1vh); padding: min(1.2vw,1.2vh); border: min(0.2vw,0.2vh) solid #2e3547; position: relative; }
     .player-box.active-turn { border-color: var(--gold); box-shadow: 0 0 1.4vw rgba(241, 196, 15, 0.4); }
 
-    .perm-badge { background: #27ae60; color: white; padding: 0.3vw 0.8vw; border-radius: 1.2vw; font-size: 1.1vw; font-weight: bold; }
+    .perm-badge { background: #27ae60; color: white; padding: min(0.3vw,0.3vh) 0.8vw; border-radius: min(1.2vw,1.2vh); font-size: min(1.1vw,1.1vh); font-weight: bold; }
 
-    .hand-cards { display: flex; gap: 0.8vw; flex-wrap: wrap; min-height: 19.5vw; padding: 0.8vw; background: #131620; border-radius: 0.8vw; border: 0.1vw solid #252b3a; }
+    .hand-cards { display: flex; gap: min(0.8vw,0.8vh); flex-wrap: wrap; min-height: 19.5vw; padding: min(0.8vw,0.8vh); background: #131620; border-radius: min(0.8vw,0.8vh); border: min(0.1vw,0.1vh) solid #252b3a; }
 
     /* Journal */
-    .log-panel { background: var(--panel-bg); border-radius: 0.8vw; padding: 1vw; border: 0.1vw solid #30374b; }
-    .log-box { height: 13vw; overflow-y: auto; background: #0c0e14; padding: 0.8vw; border-radius: 0.6vw; font-size: 1.2vw; border: 0.1vw solid #202533; }
-    .log-entry { margin-bottom: 0.4vw; border-bottom: 0.1vw solid #1a1e29; padding-bottom: 0.2vw; }
+    .log-panel { background: var(--panel-bg); border-radius: min(0.8vw,0.8vh); padding: min(1vw,1vh); border: min(0.1vw,0.1vh) solid #30374b; }
+    .log-box { height: min(13vw,13vh); overflow-y: auto; background: #0c0e14; padding: min(0.8vw,0.8vh); border-radius: min(0.6vw,0.6vh); font-size: min(1.2vw,1.2vh); border: min(0.1vw,0.1vh) solid #202533; }
+    .log-entry { margin-bottom: min(0.4vw,0.4vh); border-bottom: min(0.1vw,0.1vh) solid #1a1e29; padding-bottom: min(0.2vw,0.2vh); }
 
     /* Modale */
     .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); align-items: center; justify-content: center; z-index: 100; }
-    .modal-content { background: var(--panel-bg); padding: 2.2vw; border-radius: 1.2vw; width: 92%; border: 0.2vw solid var(--accent); text-align: center; }
+    .modal-content { background: var(--panel-bg); padding: min(2.2vw,2.2vh); border-radius: min(1.2vw,1.2vh); width: 92%; border: min(0.2vw,0.2vh) solid var(--accent); text-align: center; }
   </style>
 </head>
 <body>
@@ -90,7 +90,7 @@
   <header>
     <div>
       <h1>EN GARDE ! PRETS ? ALLER !</h1>
-      <p style="font-size:1.5vw; color:#aaa;">Le jeu de cartes et de deckbuilding d'Escrime (Format 52 Cartes)</p>
+      <p style="font-size: min(1.5vw,1.5vh); color:#aaa;">Le jeu de cartes et de deckbuilding d'Escrime (Format 52 Cartes)</p>
     </div>
     <!-- Bouton pour consulter les règles au format PDF -->
     <a href="regle-jeu-escrime.pdf" target="_blank" class="rules-btn">
@@ -100,16 +100,16 @@
 
   <!-- ECRAN CONFIGURATION -->
   <div id="setup-screen">
-    <h2 style="color:var(--accent); margin-bottom:1.5vw; font-size:1.2vw;">Nouvel assaut :</h2>
-    <div style="margin-bottom:2vw; text-align:left; background:#161922; padding:1.2vw; border-radius:0.8vw;">
-      <label><b style="font-size:1vw;">Mode de jeu :</b></label><br>
-      <select id="game-mode" style="width:100%; padding:0.8vw; margin-top:0.6vw; background:#2c3244; color:white; border-radius:0.4vw; border:0.1vw solid #444; font-weight:bold;font-size:1.2vw;">
-        <option value="bot" style="font-size:1vw;">>1 Joueur contre Bot (IA Tactique)</option>
-        <option value="pvp" style="font-size:1vw;">>2 Joueurs (Passe et joue)</option>
+    <h2 style="color:var(--accent); margin-bottom: min(1.5vw,1.5vh); font-size: min(1.2vw,1.2vh);">Nouvel assaut :</h2>
+    <div style="margin-bottom: min(2vw,2vh); text-align:left; background:#161922; padding: min(1.2vw,1.2vh); border-radius:0.8vw;">
+      <label><b style="font-size: min(1vw,1vh);">Mode de jeu :</b></label><br>
+      <select id="game-mode" style="width:100%; padding:0.8vw; margin-top: min(0.6vw,0.6vh); background:#2c3244; color:white; border-radius: min(0.4vw,0.4vh); border:0.1vw solid #444; font-weight:bold;font-size: min(1.2vw,1.2vh);">
+        <option value="bot" style="font-size: min(1vw,1vh);">>1 Joueur contre Bot (IA Tactique)</option>
+        <option value="pvp" style="font-size: min(1vw,1vh);">>2 Joueurs (Passe et joue)</option>
       </select>
     </div>
 
-    <button class="btn btn-action" onclick="startGame()" style="width:100%; font-size:1.7vw; padding:1.2vw;">En Garde ! Prêts ? Allez !</button>
+    <button class="btn btn-action" onclick="startGame()" style="width:100%; font-size: min(1.7vw,1.7vh); padding: min(1.2vw,1.2vh);">En Garde ! Prêts ? Allez !</button>
   </div>
 
   <!-- ECRAN DE JEU -->
@@ -132,15 +132,15 @@
 			  </div>
 			  <br>
 			  <div>
-				<span style="color:white; font-size:1.8vw;">Distance : </span>
-				<span id="distance-display" style="color:var(--gold); font-size:1.8vw;">3</span>
-				<span style="color:white; font-size:1.8vw;">cases </span>
+				<span style="color:white; font-size: min(1.7vw,1.7vh);">Distance : </span>
+				<span id="distance-display" style="color:var(--gold); font-size: min(1.7vw,1.7vh);">3</span>
+				<span style="color:white; font-size: min(1.7vw,1.7vh);">cases </span>
 			  </div>
 			</div>
 
 			<!-- PISTE D'ESCRIME (8 CASES) -->
 			<div class="piste-container" >
-			  <div style="font-size:1.4vw; font-weight:bold; margin-bottom:0.6vw; color:#aaa;">Piste d'Escrime (8 Cases - prise en garde aux cases 3 et 6)</div>
+			  <div style="font-size: min(1.5vw,1.5vh); font-weight:bold; margin-bottom: min(0.6vw,0.6vh); color:#aaa;">Piste d'Escrime (8 Cases - prise en garde aux cases 3 et 6)</div>
 			  <div class="piste-track" id="piste-track"></div>
 			</div>
 		</div>
@@ -161,10 +161,10 @@
       <!-- JOUEUR 1 -->
       <div class="player-box" id="box-p1">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="color:var(--p1-col); font-size:1.5vw;">Joueur 1</h3>
-          <span style="font-size:1.4vw; color:#aaa;">Deck : <span id="deck-p1">0</span> | Défausse : <span id="discard-p1">0</span></span>
+          <h3 style="color:var(--p1-col); font-size: min(1.5vw,1.5vh);">Joueur 1</h3>
+          <span style="font-size: min(1.5vw,1.5vh); color:#aaa;">Deck : <span id="deck-p1">0</span> | Défausse : <span id="discard-p1">0</span></span>
         </div>
-        <div style="font-size:1.5vw; margin:0.6vw 0; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size: min(1.5vw,1.5vh); margin: min(0.6vw,0.6vh) 0; display:flex; justify-content:space-between; align-items:center;">
           <span>Main (<span id="hand-count-p1">0</span> / <span id="max-hand-p1">5</span>) :</span>
           <button class="btn btn-action" id="btn-end-p1" onclick="endTurn(0)">Finir mon tour</button>
         </div>
@@ -174,10 +174,10 @@
       <!-- JOUEUR 2 / BOT -->
       <div class="player-box" id="box-p2">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="color:var(--p2-col); font-size:1.5vw;" id="label-p2">Joueur 2</h3>
-          <span style="font-size:1.4vw; color:#aaa;">Deck : <span id="deck-p2">0</span> | Défausse : <span id="discard-p2">0</span></span>
+          <h3 style="color:var(--p2-col); font-size: min(1.5vw,1.5vh);" id="label-p2">Joueur 2</h3>
+          <span style="font-size: min(1.5vw,1.5vh); color:#aaa;">Deck : <span id="deck-p2">0</span> | Défausse : <span id="discard-p2">0</span></span>
         </div>
-        <div style="font-size:1.5vw; margin:0.6vw 0; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size: min(1.5vw,1.5vh); margin: min(0.6vw,0.6vh) 0; display:flex; justify-content:space-between; align-items:center;">
           <span>Main (<span id="hand-count-p2">0</span> / <span id="max-hand-p2">5</span>) :</span>
           <button class="btn btn-action" id="btn-end-p2" onclick="endTurn(1)">Finir mon tour</button>
         </div>
@@ -187,7 +187,7 @@
 
     <!-- JOURNAL DE COMBAT -->
     <div class="log-panel">
-      <div style="font-size:1.5vw; font-weight:bold; color:var(--accent); margin-bottom:0.4vw;">Journal de l'Assaut :</div>
+      <div style="font-size: min(1.5vw,1.5vh); font-weight:bold; color:var(--accent); margin-bottom: min(0.4vw,0.4vh);">Journal de l'Assaut :</div>
       <div class="log-box" id="log-box"></div>
     </div>
 
@@ -514,7 +514,7 @@
         
         if (isHiddenBot) {
           cardEl.className = "card disabled";
-          cardEl.innerHTML = `<div style="text-align:center; margin:auto; font-size:2vw;">🤺</div>`;
+          cardEl.innerHTML = `<div style="text-align:center; margin:auto; font-size: min(2vw,2vh);">🤺</div>`;
         } else {
           const canPlay = isCurrentActive && !isWaitingReaction && (p.hand.length > card.act);
           cardEl.className = `card ${canPlay ? '' : 'disabled'}`;
@@ -598,8 +598,8 @@
       function updateModalView() {
         b.innerHTML = `
           <h3 style="color:var(--accent);">Payer le coût en Énergie</h3>
-          <p style="margin:0.8vw 0; font-size:1.5vw;">Défaussez <b>${neededCount}</b> autre(s) carte(s) de votre main pour payer l'action :</p>
-          <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin:1.2vw 0;">
+          <p style="margin:0.8vw 0; font-size: min(1.5vw,1.5vh);">Défaussez <b>${neededCount}</b> autre(s) carte(s) de votre main pour payer l'action :</p>
+          <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin: min(1.2vw,1.2vh) 0;">
             ${player.hand.map((c, i) => {
               if (excludeIndices.includes(i)) return '';
               let isSel = selected.includes(i);
@@ -804,7 +804,7 @@
         function updateModalView() {
         b.innerHTML = `
           <h3 style="color:var(--accent);">L'adversaire a esquivé !</h3>
-          <p style="margin:1vw 0;">Vous avez une carte <b>Redoublement de Fente</b> en main ! Voulez-vous avancer d'une case pour maintenir l'attaque ?</p>
+          <p style="margin: min(1vw,1vh) 0;">Vous avez une carte <b>Redoublement de Fente</b> en main ! Voulez-vous avancer d'une case pour maintenir l'attaque ?</p>
           <button class="btn btn-action" onclick="executeHumanRedoublement(${redoublementIdx})">Jouer Redoublement de Fente (Coût: 1⚡)</button>
           <button class="btn btn-pass" onclick="closeModal(); declineRedoublement();">Renoncer</button>
         `;
@@ -850,13 +850,13 @@
 
       if (validReactions.length === 0) {
         modalHtml += `
-          <p style="color:#e74c3c; font-weight:bold; margin:1vw 0;">Vous n'avez aucune parade ou esquive permettant d'échapper à la portée max (${attackCard.maxRange}) !</p>
+          <p style="color:#e74c3c; font-weight:bold; margin: min(1vw,1vh) 0;">Vous n'avez aucune parade ou esquive permettant d'échapper à la portée max (${attackCard.maxRange}) !</p>
           <button class="btn btn-danger" onclick="resolveNoDefense(${attacker.id})">TOUCHE Subie !</button>
         `;
       } else {
         modalHtml += `
-          <p style="font-size:1.5vw;">Choisissez une réponse défensive de votre main :</p>
-          <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin:1.5vw 0;">
+          <p style="font-size: min(1.5vw,1.5vh);">Choisissez une réponse défensive de votre main :</p>
+          <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin: min(1.5vw,1.5vh) 0;">
             ${validReactions.map(r => `
               <button class="btn" style="background:#27ae60;" onclick="executeHumanReaction(${r.handIdx}, ${r.isDodge})">
                 ${r.card.name} (Coût: ${r.card.act}⚡)
@@ -1166,9 +1166,9 @@
     function showGameOver(winner) {
       const m = document.getElementById("modal");
       document.getElementById("modal-body").innerHTML = `
-        <h2 style="color:var(--gold); font-size:1.8vw;">🏆 VICTOIRE !</h2>
-        <p style="margin:1.5vw 0; font-size:1.7vw;"><b>${winner.name}</b> remporte l'assaut avec <b>5 Touches</b> !</p>
-        <button class="btn btn-action" onclick="location.reload()" style="font-size:1.6vw; padding:1vw 2vw;">Nouvel Assaut</button>
+        <h2 style="color:var(--gold); font-size: min(1.7vw,1.7vh);">🏆 VICTOIRE !</h2>
+        <p style="margin: min(1.5vw,1.5vh) 0; font-size: min(1.7vw,1.7vh);"><b>${winner.name}</b> remporte l'assaut avec <b>5 Touches</b> !</p>
+        <button class="btn btn-action" onclick="location.reload()" style="font-size: min(1.7vw,1.7vh); padding: min(1vw,1vh) 2vw;">Nouvel Assaut</button>
       `;
       m.style.display = "flex";
     }
@@ -1176,8 +1176,8 @@
     function showTouch(scorer) {
       const m = document.getElementById("modal");
       document.getElementById("modal-body").innerHTML = `
-        <p style="margin:1.5vw 0; font-size:1.7vw;"><b>${scorer.name}</b> a marqué une touche !</p>
-        <button class="btn btn-action" onclick="closeModal();" style="font-size:1.6vw; padding:1vw 2vw;">Continuer</button>
+        <p style="margin: min(1.5vw,1.5vh) 0; font-size: min(1.7vw,1.7vh);"><b>${scorer.name}</b> a marqué une touche !</p>
+        <button class="btn btn-action" onclick="closeModal();" style="font-size: min(1.7vw,1.7vh); padding: min(1vw,1vh) 2vw;">Continuer</button>
       `;
       m.style.display = "flex";
     }
