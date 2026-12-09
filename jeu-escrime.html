@@ -57,7 +57,7 @@
     .market-cards { display: flex; gap: min(1vw,1vh); flex-wrap: wrap; }
 
     /* Cartes */
-    .card { width: 14.5vw; height: 18.5vw; background: var(--card-bg); border-radius: min(0.8vw,0.8vh); border: min(0.2vw,0.2vh) solid #4a546f; padding: min(0.8vw,0.8vh); display: flex; flex-direction: column; justify-content: space-between; font-size: min(1.4vw,1.4vh); cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
+    .card { width: min(14.5vw,14.5vh); height: min(18.5vw,18.5vh); background: var(--card-bg); border-radius: min(0.8vw,0.8vh); border: min(0.2vw,0.2vh) solid #4a546f; padding: min(0.8vw,0.8vh); display: flex; flex-direction: column; justify-content: space-between; font-size: min(1.4vw,1.4vh); cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
     .card:hover { transform: translateY(-0.4vw); border-color: var(--accent); box-shadow: 0 0.6vw 1.2vw rgba(0,0,0,0.4); }
     .card.selected-for-discard { border-color: #e74c3c !important; box-shadow: 0 0 1vw #e74c3c; opacity: 0.6; }
     .card.disabled { opacity: 0.35; cursor: not-allowed; transform: none; border-color: #333; }
