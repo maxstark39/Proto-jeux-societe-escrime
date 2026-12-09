@@ -691,7 +691,6 @@
 
       // Sortie de piste (8 cases : < 0 ou >= 8)
       if (player.pos < 0 || player.pos >= PISTE_LENGTH) {
-        <!DOCTYPE html>
         const opp = (player === players[0]) ? players[1] : players[0];
         log(`🚨 <b>Sortie de Piste !</b> ${player.name} quitte la piste de 8 cases. ${opp.name} marque 1 point !`);
         scoreTouche(opp);
