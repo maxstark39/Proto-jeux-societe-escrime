@@ -57,16 +57,14 @@
     .market-cards { display: flex; gap: min(1vw,1vh); flex-wrap: wrap; }
 
     /* Cartes */
-    /* Cartes */
-    .card { width: min(16vw,16vh); height: min(22vw,22vh); background: var(--card-bg); border-radius: min(0.8vw,0.8vh); border: min(0.2vw,0.2vh) solid #4a546f; padding: min(0.8vw,0.8vh); display: flex; flex-direction: column; justify-content: space-between; font-size: min(1.4vw,1.4vh); cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
+    .card { width: min(16vw,16vh); height: min(25vw,25vh); background: var(--card-bg); border-radius: min(0.8vw,0.8vh); border: min(0.2vw,0.2vh) solid #4a546f; padding: min(0.8vw,0.8vh); display: flex; flex-direction: column; justify-content: space-between; font-size: min(1.4vw,1.4vh); cursor: pointer; transition: 0.2s; user-select: none; position: relative; }
     .card:hover { transform: translateY(-0.4vw); border-color: var(--accent); box-shadow: 0 0.6vw 1.2vw rgba(0,0,0,0.4); }
     .card.selected-for-discard { border-color: #e74c3c !important; box-shadow: 0 0 1vw #e74c3c; opacity: 0.6; }
     .card.disabled { opacity: 0.35; cursor: not-allowed; transform: none; border-color: #333; }
-    .card-title { font-weight: bold; font-size: min(1.7vw,1.7vh); border-bottom: min(0.1vw,0.1vh) solid #444; padding-bottom: min(0.3vw,0.3vh); }
-    .card-type { font-size: min(1.4vw,1.4vh); color: #aaa; text-transform: uppercase; margin-top: min(0.2vw,0.2vh); }
-    .card-desc { font-size: min(1.4vw,1.4vh); line-height: 1.15; margin: min(0.4vw,0.4vh) 0; color: #ddd; flex-grow: 1; }
-    .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: min(0.1vw,0.1vh) solid #444; padding-top: min(0.3vw,0.3vh); font-size: min(1.1vw,1.1vh); }
-
+    .card-title { font-weight: bold; font-size: min(2vw,2vh); border-bottom: min(0.1vw,0.1vh) solid #444; padding-bottom: min(0.3vw,0.3vh); }
+    .card-type { font-size: min(1.7vw,1.7vh); color: #aaa; text-transform: uppercase; margin-top: min(0.2vw,0.2vh); }
+    .card-desc { font-size: min(1.7vw,1.7vh); line-height: 1.15; margin: min(0.4vw,0.4vh) 0; color: #ddd; flex-grow: 1; }
+    .card-footer { display: flex; justify-content: space-between; font-weight: bold; border-top: min(0.1vw,0.1vh) solid #444; padding-top: min(0.3vw,0.3vh); font-size: min(1.2vw,1.2vh); }
 
     /* Tireurs */
     .duel-layout { grid-template-columns: 1fr ; }
@@ -80,7 +78,7 @@
 
     /* Journal */
     .log-panel { background: var(--panel-bg); border-radius: min(0.8vw,0.8vh); padding: min(1vw,1vh); border: min(0.1vw,0.1vh) solid #30374b; }
-    .log-box { height: min(13vw,13vh); overflow-y: auto; background: #0c0e14; padding: min(0.8vw,0.8vh); border-radius: min(0.6vw,0.6vh); font-size: min(1.2vw,1.2vh); border: min(0.1vw,0.1vh) solid #202533; }
+    .log-box { height: 13vh; overflow-y: auto; background: #0c0e14; padding: min(0.8vw,0.8vh); border-radius: min(0.6vw,0.6vh); font-size: min(1.2vw,1.2vh); border: min(0.1vw,0.1vh) solid #202533; }
     .log-entry { margin-bottom: min(0.4vw,0.4vh); border-bottom: min(0.1vw,0.1vh) solid #1a1e29; padding-bottom: min(0.2vw,0.2vh); }
 
     /* Modale */
@@ -607,7 +605,7 @@
               if (excludeIndices.includes(i)) return '';
               let isSel = selected.includes(i);
               return `
-                <div class="card ${isSel ? 'selected-for-discard' : ''}" style="width: min(11vw,11vh); height: min(14vw,14vh); font-size:min(1.1vw,1.1vh);" onclick="toggleDiscardCard(${i})">
+                <div class="card ${isSel ? 'selected-for-discard' : ''}" style="width: min(16vw,16vh); height: min(25vw,25vh); font-size:min(1.7vw,1.7vh);" onclick="toggleDiscardCard(${i})">
                   <div class="card-title">${c.name}</div>
                   <div class="card-desc">${c.desc}</div>
                 </div>
