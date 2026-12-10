@@ -20,12 +20,12 @@
 
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: min(1.2vw,1.2vh); border-bottom: min(0.2vw,0.2vh) solid #2f364a; padding-bottom: min(0.8vw,0.8vh); flex-wrap: wrap; gap: min(1vw,1vh); }
     header h1 { font-size: min(2.5vw,2.5vh); color: var(--accent); letter-spacing: min(0.2vw,0.2vh); }
-    .rules-btn { background: #2c3e50; border: min(0.1vw,0.1vh) solid var(--accent); color: var(--accent); text-decoration: none; padding: min(0.7vw,0.7vh); border-radius: min(0.6vw,0.6vh); font-weight: bold; font-size: min(1.5vw,1.5vh); transition: 0.2s; display: inline-flex; align-items: center; gap: min(0.6vw,0.6vh); }
+    .rules-btn { background: #2c3e50; border: min(0.1vw,0.1vh) solid var(--accent); color: var(--accent); text-decoration: none; padding: min(0.7vw,0.7vh); border-radius: min(0.6vw,0.6vh); font-weight: bold; font-size: min(2.5vw,2.5vh); transition: 0.2s; display: inline-flex; align-items: center; gap: min(0.6vw,0.6vh); }
     .rules-btn:hover { background: var(--accent); color: black; }
 
     /* Configuration */
     #setup-screen { margin: min(4vw,4vh) auto; background: var(--panel-bg); padding: min(2.5vw,2.5vh); border-radius: min(1.2vw,1.2vh); border: min(0.2vw,0.2vh) solid var(--accent); text-align: center; box-shadow: 0 min(0.6vw,0.6vh) 2vw rgba(0,0,0,0.6); }
-    .btn { padding: min(0.9vw,0.9vh); border: none; border-radius: min(0.6vw,0.6vh); font-weight: bold; cursor: pointer; transition: 0.2s; background: #3e4860; color: white; font-size: min(1.5vw,1.5vh); margin: min(0.6vw,0.6vh) 0; }
+    .btn { padding: min(0.9vw,0.9vh); border: none; border-radius: min(0.6vw,0.6vh); font-weight: bold; cursor: pointer; transition: 0.2s; background: #3e4860; color: white; font-size: min(3vw,3vh); margin: min(0.6vw,0.6vh) 0; }
     .btn:hover { filter: brightness(1.2); }
     .btn-action { background: var(--accent); color: black; }
     .btn-danger { background: var(--p2-col); }
@@ -91,7 +91,7 @@
   <header>
     <div>
       <h1>EN GARDE ! PRETS ? ALLER !</h1>
-      <p style="font-size: min(1.5vw,1.5vh); color:#aaa;">Le jeu de cartes et de deckbuilding d'Escrime (Format 52 Cartes)</p>
+      <p style="font-size: min(2.5vw,2.5vh); color:#aaa;">Le jeu de cartes et de deckbuilding d'Escrime (Format 52 Cartes)</p>
     </div>
     <!-- Bouton pour consulter les règles au format PDF -->
     <a href="regle-jeu-escrime.pdf" target="_blank" class="rules-btn">
@@ -101,16 +101,16 @@
 
   <!-- ECRAN CONFIGURATION -->
   <div id="setup-screen">
-    <h2 style="color:var(--accent); margin-bottom: min(1.5vw,1.5vh); font-size: min(1.2vw,1.2vh);">Nouvel assaut :</h2>
+    <h2 style="color:var(--accent); margin-bottom: min(1.5vw,1.5vh); font-size: min(2.5vw,2.5vh);">Nouvel assaut :</h2>
     <div style="margin-bottom: min(2vw,2vh); text-align:left; background:#161922; padding: min(1.2vw,1.2vh); border-radius:0.8vw;">
-      <label><b style="font-size: min(1vw,1vh);">Mode de jeu :</b></label><br>
-      <select id="game-mode" style="width:100%; padding:0.8vw; margin-top: min(0.6vw,0.6vh); background:#2c3244; color:white; border-radius: min(0.4vw,0.4vh); border:0.1vw solid #444; font-weight:bold;font-size: min(1.2vw,1.2vh);">
-        <option value="bot" style="font-size: min(1vw,1vh);">>1 Joueur contre Bot (IA Tactique)</option>
-        <option value="pvp" style="font-size: min(1vw,1vh);">>2 Joueurs (Passe et joue)</option>
+      <label><b style="font-size: min(2vw,2vh);">Mode de jeu :</b></label><br>
+      <select id="game-mode" style="width:100%; padding:0.8vw; margin-top: min(0.6vw,0.6vh); background:#2c3244; color:white; border-radius: min(0.4vw,0.4vh); border:0.1vw solid #444; font-weight:bold;font-size: min(2.5vw,2.5vh);">
+        <option value="bot" style="font-size: min(2vw,2vh);">>1 Joueur contre Bot (IA Tactique)</option>
+        <option value="pvp" style="font-size: min(2vw,2vh);">>2 Joueurs (Passe et joue)</option>
       </select>
     </div>
 
-    <button class="btn btn-action" onclick="startGame()" style="width:100%; font-size: min(1.7vw,1.7vh); padding: min(1.2vw,1.2vh);">En Garde ! Prêts ? Allez !</button>
+    <button class="btn btn-action" onclick="startGame()" style="width:100%; font-size: min(3vw,3vh); padding: min(1.2vw,1.2vh);">En Garde ! Prêts ? Allez !</button>
   </div>
 
   <!-- ECRAN DE JEU -->
@@ -162,10 +162,10 @@
       <!-- JOUEUR 1 -->
       <div class="player-box" id="box-p1">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="color:var(--p1-col); font-size: min(1.5vw,1.5vh);">Joueur 1</h3>
-          <span style="font-size: min(1.5vw,1.5vh); color:#aaa;">Deck : <span id="deck-p1">0</span> | Défausse : <span id="discard-p1">0</span></span>
+          <h3 style="color:var(--p1-col); font-size: min(2.5vw,2.5vh);">Joueur 1</h3>
+          <span style="font-size: min(2.5vw,2.5vh); color:#aaa;">Deck : <span id="deck-p1">0</span> | Défausse : <span id="discard-p1">0</span></span>
         </div>
-        <div style="font-size: min(1.5vw,1.5vh); margin: min(0.6vw,0.6vh) 0; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size: min(2.5vw,2.5vh); margin: min(0.6vw,0.6vh) 0; display:flex; justify-content:space-between; align-items:center;">
           <span>Main (<span id="hand-count-p1">0</span> / <span id="max-hand-p1">5</span>) :</span>
           <button class="btn btn-action" id="btn-end-p1" onclick="endTurn(0)">Finir mon tour</button>
         </div>
@@ -175,10 +175,10 @@
       <!-- JOUEUR 2 / BOT -->
       <div class="player-box" id="box-p2">
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <h3 style="color:var(--p2-col); font-size: min(1.5vw,1.5vh);" id="label-p2">Joueur 2</h3>
-          <span style="font-size: min(1.5vw,1.5vh); color:#aaa;">Deck : <span id="deck-p2">0</span> | Défausse : <span id="discard-p2">0</span></span>
+          <h3 style="color:var(--p2-col); font-size: min(2.5vw,2.5vh);" id="label-p2">Joueur 2</h3>
+          <span style="font-size: min(2.5vw,2.5vh); color:#aaa;">Deck : <span id="deck-p2">0</span> | Défausse : <span id="discard-p2">0</span></span>
         </div>
-        <div style="font-size: min(1.5vw,1.5vh); margin: min(0.6vw,0.6vh) 0; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size: min(2.5vw,2.5vh); margin: min(0.6vw,0.6vh) 0; display:flex; justify-content:space-between; align-items:center;">
           <span>Main (<span id="hand-count-p2">0</span> / <span id="max-hand-p2">5</span>) :</span>
           <button class="btn btn-action" id="btn-end-p2" onclick="endTurn(1)">Finir mon tour</button>
         </div>
@@ -188,7 +188,7 @@
 
     <!-- JOURNAL DE COMBAT -->
     <div class="log-panel">
-      <div style="font-size: min(1.5vw,1.5vh); font-weight:bold; color:var(--accent); margin-bottom: min(0.4vw,0.4vh);">Journal de l'Assaut :</div>
+      <div style="font-size: min(2.5vw,2.5vh); font-weight:bold; color:var(--accent); margin-bottom: min(0.4vw,0.4vh);">Journal de l'Assaut :</div>
       <div class="log-box" id="log-box"></div>
     </div>
 
@@ -598,8 +598,8 @@
 
       function updateModalView() {
         b.innerHTML = `
-          <h3 style="color:var(--accent);">Payer le coût en Énergie</h3>
-          <p style="margin:0.8vw 0; font-size: min(1.5vw,1.5vh);">Défaussez <b>${neededCount}</b> autre(s) carte(s) de votre main pour payer l'action :</p>
+          <h3 style="color:var(--accent); font-size: min(3vw,3vh);">Payer le coût en Énergie</h3>
+          <p style="margin:0.8vw 0; font-size: min(2.5vw,2.5vh);">Défaussez <b>${neededCount}</b> autre(s) carte(s) de votre main pour payer l'action :</p>
           <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin: min(1.2vw,1.2vh) 0;">
             ${player.hand.map((c, i) => {
               if (excludeIndices.includes(i)) return '';
@@ -856,7 +856,7 @@
         `;
       } else {
         modalHtml += `
-          <p style="font-size: min(1.5vw,1.5vh);">Choisissez une réponse défensive de votre main :</p>
+          <p style="font-size: min(2.5vw,2.5vh);">Choisissez une réponse défensive de votre main :</p>
           <div style="display:flex; gap:0.8vw; justify-content:center; flex-wrap:wrap; margin: min(1.5vw,1.5vh) 0;">
             ${validReactions.map(r => `
               <button class="btn" style="background:#27ae60;" onclick="executeHumanReaction(${r.handIdx}, ${r.isDodge})">
